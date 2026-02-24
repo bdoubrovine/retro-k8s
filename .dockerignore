@@ -1,0 +1,12 @@
+node_modules
+build
+.output
+.svelte-kit
+.env
+.env.*
+.DS_Store
+test-results
+e2e
+k8s
+*.md
+.git

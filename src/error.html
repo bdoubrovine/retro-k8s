@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GAME OVER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+	* { margin:0; padding:0; box-sizing:border-box; }
+	body {
+		background: #06080e;
+		color: #c9d1d9;
+		font-family: 'Share Tech Mono', monospace;
+		height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+	body::after {
+		content: '';
+		position: fixed;
+		inset: 0;
+		background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 1px, transparent 1px, transparent 3px);
+		pointer-events: none;
+		z-index: 10;
+	}
+	.c { text-align: center; z-index: 5; }
+	.skull {
+		font-size: 10px;
+		line-height: 1.1;
+		color: #ff1744;
+		text-shadow: 0 0 8px rgba(255,23,68,0.6);
+		margin-bottom: 16px;
+	}
+	h1 {
+		font-family: 'Press Start 2P', monospace;
+		font-size: 32px;
+		color: #ff1744;
+		text-shadow: 0 0 20px rgba(255,23,68,0.8), 0 0 40px rgba(255,23,68,0.4), 4px 4px 0 #440008;
+		letter-spacing: 4px;
+		margin-bottom: 12px;
+		animation: shake 0.3s ease-in-out 3;
+	}
+	.code { font-family: 'Press Start 2P', monospace; margin-bottom: 16px; }
+	.code .l { font-size: 10px; color: #004d55; margin-right: 8px; }
+	.code .n { font-size: 24px; color: #ffd600; text-shadow: 0 0 12px rgba(255,214,0,0.6); }
+	.div { color: #004d55; font-size: 10px; margin: 12px 0; }
+	.msg { text-align: left; display: inline-block; margin-bottom: 8px; }
+	.msg p {
+		font-family: 'Press Start 2P', monospace;
+		font-size: 9px;
+		line-height: 2.2;
+		letter-spacing: 0.5px;
+	}
+	.msg .r { color: #ff1744; text-shadow: 0 0 6px rgba(255,23,68,0.4); }
+	.msg .d { color: #c9d1d9; opacity: 0.7; }
+	.sc {
+		font-family: 'Press Start 2P', monospace;
+		font-size: 8px;
+		display: flex;
+		justify-content: center;
+		gap: 12px;
+		margin-bottom: 24px;
+	}
+	.sc .sl { color: #004d55; }
+	.sc .sv { color: #00e5ff; text-shadow: 0 0 6px rgba(0,229,255,0.4); }
+	.btn {
+		font-family: 'Press Start 2P', monospace;
+		font-size: 11px;
+		color: #39ff14;
+		text-shadow: 0 0 10px rgba(57,255,20,0.5);
+		background: none;
+		border: 2px solid #1a7a0a;
+		padding: 10px 24px;
+		cursor: pointer;
+		letter-spacing: 1px;
+		display: block;
+		margin: 0 auto 16px;
+		animation: blink 1.2s step-end infinite;
+	}
+	.btn:hover { background: rgba(57,255,20,0.1); border-color: #39ff14; box-shadow: 0 0 20px rgba(57,255,20,0.3); }
+	.hint {
+		font-family: 'Press Start 2P', monospace;
+		font-size: 7px;
+		color: #004d55;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 6px;
+	}
+	.key { border: 1px solid #004d55; padding: 2px 5px; font-size: 7px; color: #00e5ff; }
+	@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+	@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+</style>
+</head>
+<body>
+<div class="c">
+<pre class="skull">        ████████
+      ██░░░░░░░░██
+    ██░░░░░░░░░░░░██
+    ██░░██░░░░██░░██
+    ██░░██░░░░██░░██
+    ██░░░░░░░░░░░░██
+      ██░░████░░██
+        ██░░░░██
+      ████████████
+    ██░░░░░░░░░░░░██
+    ██░░██░░░░██░░██
+      ██████████████</pre>
+<h1>GAME OVER</h1>
+<div class="code"><span class="l">ERR</span><span class="n">%sveltekit.status%</span></div>
+<div class="div">════════════════════════════════</div>
+<div class="msg">
+	<p class="r">&gt; KUBECTL HAS CRASHED!</p>
+	<p class="d">&gt; %sveltekit.error.message%</p>
+	<p class="d">&gt; CHECK YOUR KUBECONFIG</p>
+</div>
+<div class="div">════════════════════════════════</div>
+<div class="sc">
+	<span class="sl">HI-SCORE</span><span class="sv">000000</span>
+	<span class="sl">UPTIME</span><span class="sv">000000</span>
+</div>
+<button class="btn" onclick="location.reload()">[ INSERT COIN TO RETRY ]</button>
+<div class="hint"><span class="key">R</span> RETRY</div>
+</div>
+<script>document.addEventListener('keydown',function(e){if(e.key==='r'||e.key==='R')location.reload()})</script>
+</body>
+</html>

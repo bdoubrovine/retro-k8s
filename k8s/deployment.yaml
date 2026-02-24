@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retro-k8s
+  namespace: retro-k8s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: retro-k8s
+  template:
+    metadata:
+      labels:
+        app: retro-k8s
+    spec:
+      serviceAccountName: retro-k8s
+      containers:
+        - name: retro-k8s
+          image: retro-k8s:latest
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
